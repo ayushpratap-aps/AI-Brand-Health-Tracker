@@ -6,3 +6,5 @@ nltk
 scikit-learn
 wordcloud
 streamlit
+transformers
+torch
