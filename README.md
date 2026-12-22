@@ -7,7 +7,9 @@ AI Brand Health Tracker is a data-driven project that analyses customer reviews 
 
 ChatGPT is selected as the focal brand and compared with three competitors: Claude, Google Gemini and Microsoft Copilot.
 
-The project uses Natural Language Processing (NLP) and sentiment analysis to identify customer opinions, major feedback themes and differences between competing brands.
+The project uses Natural Language Processing (NLP), sentiment analysis and text analysis techniques to identify customer opinions, major feedback themes and differences between competing brands.
+
+An interactive Streamlit dashboard presents the findings and provides data-driven business recommendations.
 
 ## 2. Project Objectives
 
@@ -15,12 +17,13 @@ The project uses Natural Language Processing (NLP) and sentiment analysis to ide
 - Classify reviews as positive, negative or neutral.
 - Identify major customer feedback themes.
 - Compare the focal brand with its competitors.
+- Analyse important terms and patterns in customer feedback.
 - Develop an interactive dashboard.
 - Provide actionable, data-driven recommendations.
 
 ## 3. Selected Brands
 
-- **Focal Brand:** ChatGPT
+- **Focal Brand:** ChatGPT (OpenAI)
 - **Competitors:** Claude, Google Gemini and Microsoft Copilot.
 
 ## 4. Dataset and Source
@@ -47,44 +50,103 @@ The dataset is not included in this public repository. Please obtain it from the
 - Pandas and NumPy
 - NLTK (VADER Sentiment Analysis)
 - Hugging Face Transformers (RoBERTa)
-- Scikit-learn
-- Matplotlib and Seaborn
-- Streamlit (planned dashboard)
+- Scikit-learn (TF-IDF analysis)
+- Matplotlib and Seaborn (data visualisation)
+- Streamlit (interactive dashboard)
 
-## 6. Project Structure
+## 6. Project Methodology
 
-- `data/` – Local dataset and analysis files (not included in this repository).
-- `notebooks/` – Python scripts for data cleaning, sentiment analysis, theme analysis and validation.
+The project follows these major steps:
+
+1. **Data Collection and Selection:** Obtaining publicly available Google Play Store review data and selecting the four brands.
+2. **Data Cleaning and Preprocessing:** Preparing review text and removing records with missing review content.
+3. **Sentiment Analysis:** Analysing customer sentiment using VADER and a pretrained RoBERTa model.
+4. **Sentiment Validation:** Comparing model predictions against a manually reviewed sample.
+5. **Theme Analysis:** Identifying customer feedback themes using keyword-based text analysis.
+6. **TF-IDF Analysis:** Identifying important terms in reviews for each brand.
+7. **Competitive Analysis:** Comparing sentiment and feedback themes across the four brands.
+8. **Dashboard Development:** Presenting findings through an interactive Streamlit dashboard.
+9. **Business Recommendations:** Developing recommendations based on observed customer feedback patterns.
+
+## 7. Project Structure
+
+- `app.py` – Main Streamlit dashboard application.
+- `data/` – Local dataset and processed analysis files (not included in this repository).
+- `notebooks/` – Python scripts for data cleaning, sentiment analysis, theme analysis, validation and visualisation.
+- `reports/figures/` – Generated charts and visualisations.
 - `README.md` – Project documentation.
 - `requirements.txt` – Python dependencies.
 
-## 7. Current Progress
+## 8. Dashboard Features
 
-**Completed / In Progress:**
-- Dataset selection and preprocessing.
-- Sentiment analysis using VADER.
-- Sentiment analysis using a pretrained RoBERTa model.
-- Manual validation and comparison of sentiment predictions.
-- Keyword-based customer feedback theme analysis.
-- Investigation and refinement of response-quality theme detection.
+The interactive dashboard includes:
 
-**Pending:**
-- Further theme validation and improvement.
-- TF-IDF or topic-modelling analysis.
-- Interactive Streamlit dashboard.
-- Evidence-based business recommendations.
-- Final project report and presentation.
+- Brand selection and filtering.
+- Sentiment distribution visualisation.
+- Customer feedback theme comparison.
+- Brand comparison table.
+- Key insights and business recommendations.
+- Dedicated focal-brand analysis for ChatGPT.
+- Methodology and limitations information.
 
-## 8. Installation
+## 9. Installation and Execution
 
-Clone the repository and install the required dependencies:
+### Step 1: Clone the repository
+
+```bash
+git clone https://github.com/ayushpratap-aps/AI-Brand-Health-Tracker.git
+cd AI-Brand-Health-Tracker
+```
+
+### Step 2: Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## 9. Note
+### Step 3: Prepare the data
 
-This project is being developed as part of the BSAC WinterLab 2026–27 project programme at MNNIT Allahabad.
+Obtain the original dataset from Mendeley Data and place the required raw and processed files in the appropriate local `data/` directories.
+
+### Step 4: Run the dashboard
+
+```bash
+python -m streamlit run app.py
+```
+
+The dashboard will open in your web browser.
+
+## 10. Limitations
+
+- The dataset represents Google Play Store reviews and may not represent the opinions of all users.
+- The dataset covers English-language reviews from the United States.
+- The RoBERTa model is pretrained on Twitter sentiment data rather than specifically on app reviews.
+- Keyword-based theme detection may produce false positives and may miss context, negation and expressions not covered by its keywords.
+- Manual validation uses a limited sample and should not be treated as a definitive measure of model performance.
+- Duplicate and generic reviews may influence the observed patterns.
+
+## 11. Project Status
+
+**Development completed:**
+- Dataset selection and preprocessing.
+- VADER and RoBERTa sentiment analysis.
+- Manual sentiment validation.
+- Keyword-based customer feedback theme analysis.
+- Response-quality theme investigation and validation.
+- TF-IDF analysis.
+- Competitive brand comparison.
+- Static data visualisations.
+- Interactive Streamlit dashboard.
+- Key insights and business recommendations.
+- Dashboard filtering and functionality testing.
+
+**Remaining project work:**
+- Final project report.
+- Presentation preparation.
+- Final documentation and reproducibility checks.
+
+## 12. Programme Information
+
+This project is being developed as part of the **BSAC WinterLab 2026–27 project programme at MNNIT Allahabad**.
 
 The analysis is based on publicly available app reviews and represents the opinions expressed by reviewers, not necessarily the views of all users of these applications.

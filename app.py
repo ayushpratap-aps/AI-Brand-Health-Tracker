@@ -1,0 +1,472 @@
+
+import streamlit as st
+import pandas as pd
+from pathlib import Path
+
+# -----------------------------------
+# PAGE CONFIGURATION
+# -----------------------------------
+
+st.set_page_config(
+    page_title="AI Brand Health Tracker",
+    page_icon="📊",
+    layout="wide"
+)
+
+# -----------------------------------
+# PROJECT PATHS
+# -----------------------------------
+
+project_folder = Path(__file__).resolve().parent
+
+data_folder = project_folder / "data" / "processed"
+
+# -----------------------------------
+# LOAD DATA
+# -----------------------------------
+
+@st.cache_data
+def load_data():
+
+    sentiment = pd.read_csv(
+        data_folder / "sentiment_results.csv"
+    )
+
+    themes = pd.read_csv(
+        data_folder / "theme_results.csv"
+    )
+
+    comparison = pd.read_csv(
+        data_folder / "brand_comparison.csv"
+    )
+
+    return sentiment, themes, comparison
+
+
+try:
+    sentiment_df, theme_df, comparison_df = load_data()
+
+except FileNotFoundError as error:
+    st.error(f"Required data file not found: {error}")
+    st.stop()
+
+
+# -----------------------------------
+# DASHBOARD TITLE
+# -----------------------------------
+
+st.title("AI Brand Health Tracker")
+
+st.subheader(
+    "Customer Sentiment and Competitive Analysis"
+)
+
+st.caption(
+    "Comparative analysis of ChatGPT, Claude, Gemini and Microsoft Copilot"
+)
+
+st.divider()
+
+
+# -----------------------------------
+# BRAND SELECTION
+# -----------------------------------
+
+brands = sorted(sentiment_df["app_name"].unique())
+
+selected_brand = st.sidebar.selectbox(
+    "Select AI Brand",
+    ["All Brands"] + brands
+)
+
+
+# -----------------------------------
+# FILTER DATA
+# -----------------------------------
+
+if selected_brand == "All Brands":
+
+    filtered_sentiment = sentiment_df.copy()
+    filtered_themes = theme_df.copy()
+
+else:
+
+    filtered_sentiment = sentiment_df[
+        sentiment_df["app_name"] == selected_brand
+    ]
+
+    filtered_themes = theme_df[
+        theme_df["app_name"] == selected_brand
+    ]
+
+
+# -----------------------------------
+# SENTIMENT METRICS
+# -----------------------------------
+
+total_reviews = len(filtered_sentiment)
+
+sentiment_counts = (
+    filtered_sentiment["sentiment"]
+    .value_counts(normalize=True) * 100
+)
+
+positive = sentiment_counts.get("Positive", 0)
+negative = sentiment_counts.get("Negative", 0)
+neutral = sentiment_counts.get("Neutral", 0)
+
+
+st.subheader("Brand Health Overview")
+
+col1, col2, col3, col4 = st.columns(4)
+
+col1.metric(
+    "Total Reviews",
+    f"{total_reviews:,}"
+)
+
+col2.metric(
+    "Positive Sentiment",
+    f"{positive:.2f}%"
+)
+
+col3.metric(
+    "Negative Sentiment",
+    f"{negative:.2f}%"
+)
+
+col4.metric(
+    "Neutral Sentiment",
+    f"{neutral:.2f}%"
+)
+
+
+st.divider()
+
+
+
+# SENTIMENT DISTRIBUTION
+st.subheader("Sentiment Analysis")
+
+sentiment_chart = (
+    filtered_sentiment.groupby(["app_name", "sentiment"])
+    .size()
+    .reset_index(name="Reviews")
+)
+
+sentiment_chart["Percentage"] = (
+    sentiment_chart.groupby("app_name")["Reviews"]
+    .transform(lambda x: x / x.sum() * 100)
+)
+
+brand_names = {
+    "ChatGPT_OpenAI": "ChatGPT",
+    "Claude_AI": "Claude",
+    "Google_Gemini": "Gemini",
+    "Microsoft_Copilot": "Microsoft Copilot"
+}
+
+sentiment_chart["Brand"] = sentiment_chart["app_name"].map(brand_names)
+
+st.bar_chart(
+    sentiment_chart,
+    x="Brand",
+    y="Percentage",
+    color="sentiment",
+    stack=False,
+    width="stretch"
+)
+
+st.divider()
+
+
+# CUSTOMER EXPERIENCE THEMES
+st.subheader("Customer Experience Analysis")
+
+theme_columns = [
+    "Response Quality",
+    "Pricing and Free Limits",
+    "Speed and Performance",
+    "Reliability and Bugs",
+    "User Experience",
+    "Features and Functionality"
+]
+
+theme_percentages = (
+    filtered_themes.groupby("app_name")[theme_columns].mean() * 100
+)
+
+brand_names = {
+    "ChatGPT_OpenAI": "ChatGPT",
+    "Claude_AI": "Claude",
+    "Google_Gemini": "Gemini",
+    "Microsoft_Copilot": "Microsoft Copilot"
+}
+
+theme_percentages = theme_percentages.rename(index=brand_names)
+
+st.bar_chart(
+    theme_percentages,
+    stack=False,
+    height=450,
+    width="stretch"
+)
+
+st.caption(
+    "Theme percentages represent the share of reviews matched by our "
+    "keyword-based theme analysis. A review may match more than one theme."
+)
+
+st.divider()
+
+# KEY INSIGHTS AND BUSINESS RECOMMENDATIONS
+
+st.divider()
+st.header("Key Insights & Business Recommendations")
+
+chatgpt_data = comparison_df[
+    comparison_df["app_name"] == "ChatGPT_OpenAI"
+].iloc[0]
+
+competitor_data = comparison_df[
+    comparison_df["app_name"] != "ChatGPT_OpenAI"
+]
+
+competitor_negative_avg = competitor_data[
+    "Negative_Sentiment_Percent"
+].mean()
+
+competitor_positive_avg = competitor_data[
+    "Positive_Sentiment_Percent"
+].mean()
+
+st.subheader("ChatGPT: Evidence-Based Insights")
+
+st.markdown(
+    f"""
+    - **Positive sentiment:** ChatGPT received
+      {chatgpt_data['Positive_Sentiment_Percent']:.2f}% positive sentiment.
+
+    - **Negative sentiment:** ChatGPT recorded
+      {chatgpt_data['Negative_Sentiment_Percent']:.2f}% negative sentiment,
+      compared with the competitor average of
+      {competitor_negative_avg:.2f}%.
+
+    - **Response Quality:** {chatgpt_data['Response Quality_Percent']:.2f}%
+      of ChatGPT reviews matched the Response Quality theme.
+
+    - **Features and Functionality:** This theme matched
+      {chatgpt_data['Features and Functionality_Percent']:.2f}%
+      of ChatGPT reviews.
+    """
+)
+
+st.subheader("Recommended Business Actions")
+
+st.markdown(
+    f"""
+    **1. Investigate response quality**
+
+    Examine reviews matching the Response Quality theme to identify
+    recurring mentions of inaccurate, incomplete or irrelevant answers.
+    Prioritise issues confirmed through manual review.
+
+    **2. Maintain customer satisfaction**
+
+    ChatGPT has {chatgpt_data['Positive_Sentiment_Percent']:.2f}%
+    positive sentiment. Continue monitoring customer feedback to
+    understand and maintain the positive experiences.
+
+    **3. Monitor negative feedback**
+
+    Compare negative reviews over time and investigate recurring
+    complaints rather than relying only on the overall sentiment percentage.
+
+    **4. Improve feature experience**
+
+    Review feedback matching Features and Functionality to identify
+    requests, usability concerns and opportunities for product improvement.
+
+    **5. Strengthen competitive positioning**
+
+    Compare ChatGPT's customer feedback patterns with Claude, Gemini
+    and Microsoft Copilot to identify areas where improvements may
+    provide a competitive advantage.
+    """
+)
+
+st.caption(
+    "Research interpretation: Theme percentages represent keyword-based "
+    "review matches, not confirmed product defects or necessarily negative opinions."
+)
+
+# FOCAL BRAND ANALYSIS
+st.divider()
+st.header("Focal Brand Deep Dive: ChatGPT")
+
+chatgpt_data = comparison_df[
+    comparison_df["app_name"] == "ChatGPT_OpenAI"
+].iloc[0]
+
+competitor_data = comparison_df[
+    comparison_df["app_name"] != "ChatGPT_OpenAI"
+]
+
+competitor_positive_avg = (
+    competitor_data["Positive_Sentiment_Percent"].mean()
+)
+
+competitor_negative_avg = (
+    competitor_data["Negative_Sentiment_Percent"].mean()
+)
+
+st.subheader("ChatGPT Performance")
+
+col1, col2, col3 = st.columns(3)
+
+col1.metric(
+    "Positive Sentiment",
+    f"{chatgpt_data['Positive_Sentiment_Percent']:.2f}%",
+    f"{chatgpt_data['Positive_Sentiment_Percent'] - competitor_positive_avg:+.2f} pp",
+    help="Difference compared with the average of the three competitors."
+)
+
+col2.metric(
+    "Negative Sentiment",
+    f"{chatgpt_data['Negative_Sentiment_Percent']:.2f}%",
+    f"{chatgpt_data['Negative_Sentiment_Percent'] - competitor_negative_avg:+.2f} pp",
+    delta_color="inverse",
+    help="Difference compared with the average of the three competitors."
+)
+
+col3.metric(
+    "Response Quality Theme",
+    f"{chatgpt_data['Response Quality_Percent']:.2f}%"
+)
+
+st.subheader("ChatGPT Customer Experience Themes")
+
+chatgpt_themes = pd.DataFrame({
+    "Theme": theme_columns,
+    "Review Match Percentage": [
+        chatgpt_data[f"{theme}_Percent"]
+        for theme in theme_columns
+    ]
+})
+
+st.bar_chart(
+    chatgpt_themes,
+    x="Theme",
+    y="Review Match Percentage",
+    horizontal=True,
+    width="stretch"
+)
+
+st.caption(
+    "Theme percentages show the proportion of ChatGPT reviews "
+    "matched by the keyword-based theme analysis. Themes can overlap."
+)
+
+st.subheader("Focal Brand Interpretation")
+
+st.markdown(
+    f"""
+    - ChatGPT has **{chatgpt_data['Positive_Sentiment_Percent']:.2f}%**
+      positive sentiment.
+
+    - Its positive sentiment is
+      **{chatgpt_data['Positive_Sentiment_Percent'] - competitor_positive_avg:+.2f} percentage points**
+      compared with the average of the three competing brands.
+
+    - Its negative sentiment is
+      **{chatgpt_data['Negative_Sentiment_Percent']:.2f}%**.
+
+    - The Response Quality theme matches
+      **{chatgpt_data['Response Quality_Percent']:.2f}%**
+      of ChatGPT reviews.
+    """
+)
+
+# BRAND COMPARISON TABLE
+st.subheader("Competitive Brand Comparison")
+
+display_df = comparison_df.copy()
+
+display_df = display_df.rename(columns={
+    "app_name": "Brand",
+    "Negative_Sentiment_Percent": "Negative Sentiment (%)",
+    "Neutral_Sentiment_Percent": "Neutral Sentiment (%)",
+    "Positive_Sentiment_Percent": "Positive Sentiment (%)",
+    "Response Quality_Percent": "Response Quality (%)",
+    "Pricing and Free Limits_Percent": "Pricing and Free Limits (%)",
+    "Speed and Performance_Percent": "Speed and Performance (%)",
+    "Reliability and Bugs_Percent": "Reliability and Bugs (%)",
+    "User Experience_Percent": "User Experience (%)",
+    "Features and Functionality_Percent": "Features and Functionality (%)"
+})
+display_df["Brand"] = display_df["Brand"].replace({
+    "ChatGPT_OpenAI": "ChatGPT",
+    "Claude_AI": "Claude",
+    "Google_Gemini": "Gemini",
+    "Microsoft_Copilot": "Microsoft Copilot"
+})
+
+if selected_brand != "All Brands":
+    display_df = display_df[
+        comparison_df["app_name"] == selected_brand
+    ]
+
+st.dataframe(
+    display_df.round(2),
+    hide_index=True,
+    width="stretch"
+)
+st.caption("AI Brand Health Tracker | Research and analysis project")
+
+# METHODOLOGY AND DATA LIMITATIONS
+
+st.divider()
+st.header("Research Methodology")
+
+with st.expander("View dataset and analysis methodology"):
+
+    st.subheader("Dataset Information")
+
+    st.markdown("""
+    - **Source:** Mendeley Data – User Perception of Generative AI
+      in Mobile Applications: Google Play Store Reviews Dataset.
+    - **Authors:** Üstün Özen and Fatih Demir.
+    - **Dataset size used:** 39,999 reviews.
+    - **Brands:** ChatGPT, Claude, Google Gemini and Microsoft Copilot.
+    - **Review language:** English.
+    - **Review country:** United States.
+    - **License:** CC BY 4.0.
+    - **DOI:** 10.17632/dnkdxxdpzk.1
+    """)
+
+    st.subheader("Analysis Techniques")
+
+    st.markdown("""
+    1. **Data preprocessing:** Cleaning and preparing customer reviews.
+    2. **Sentiment analysis:** VADER and pretrained RoBERTa.
+    3. **Theme analysis:** Keyword-based identification of customer
+       experience themes.
+    4. **TF-IDF analysis:** Identifying important terms in reviews.
+    5. **Competitive analysis:** Comparing sentiment and customer
+       experience themes across four brands.
+    """)
+
+    st.subheader("Research Limitations")
+
+    st.markdown("""
+    - Reviews represent Google Play users in the United States,
+      not all users worldwide.
+    - Keyword-based theme detection may produce false matches
+      and can miss context or negation.
+    - Sentiment models may misinterpret sarcasm, mixed opinions
+      and domain-specific language.
+    - Results describe the collected reviews and should not be
+      treated as a complete measure of overall brand quality.
+    - Multiple reviews may contain identical text.
+    """)
+
