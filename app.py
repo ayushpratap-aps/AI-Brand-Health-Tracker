@@ -239,25 +239,66 @@ competitor_negative_avg = competitor_data[
 competitor_positive_avg = competitor_data[
     "Positive_Sentiment_Percent"
 ].mean()
+# Calculate competitor average for each feedback theme
+theme_columns = [
+    "Response Quality",
+    "Pricing and Free Limits",
+    "Speed and Performance",
+    "Reliability and Bugs",
+    "User Experience",
+    "Features and Functionality"
+]
+
+competitor_theme_avg = {}
+
+for theme in theme_columns:
+    column = f"{theme}_Percent"
+    competitor_theme_avg[theme] = competitor_data[column].mean()
 
 st.subheader("ChatGPT: Evidence-Based Insights")
+
 
 st.markdown(
     f"""
     - **Positive sentiment:** ChatGPT received
-      {chatgpt_data['Positive_Sentiment_Percent']:.2f}% positive sentiment.
+      {chatgpt_data['Positive_Sentiment_Percent']:.2f}% positive sentiment,
+      compared with the competitor average of
+      {competitor_positive_avg:.2f}%.
 
     - **Negative sentiment:** ChatGPT recorded
       {chatgpt_data['Negative_Sentiment_Percent']:.2f}% negative sentiment,
       compared with the competitor average of
       {competitor_negative_avg:.2f}%.
 
-    - **Response Quality:** {chatgpt_data['Response Quality_Percent']:.2f}%
-      of ChatGPT reviews matched the Response Quality theme.
+    - **Response Quality:** ChatGPT
+      {chatgpt_data['Response Quality_Percent']:.2f}%,
+      compared with competitor average
+      {competitor_theme_avg['Response Quality']:.2f}%.
 
-    - **Features and Functionality:** This theme matched
-      {chatgpt_data['Features and Functionality_Percent']:.2f}%
-      of ChatGPT reviews.
+    - **Pricing and Free Limits:** ChatGPT
+      {chatgpt_data['Pricing and Free Limits_Percent']:.2f}%,
+      compared with competitor average
+      {competitor_theme_avg['Pricing and Free Limits']:.2f}%.
+
+    - **Speed and Performance:** ChatGPT
+      {chatgpt_data['Speed and Performance_Percent']:.2f}%,
+      compared with competitor average
+      {competitor_theme_avg['Speed and Performance']:.2f}%.
+
+    - **Reliability and Bugs:** ChatGPT
+      {chatgpt_data['Reliability and Bugs_Percent']:.2f}%,
+      compared with competitor average
+      {competitor_theme_avg['Reliability and Bugs']:.2f}%.
+
+    - **User Experience:** ChatGPT
+      {chatgpt_data['User Experience_Percent']:.2f}%,
+      compared with competitor average
+      {competitor_theme_avg['User Experience']:.2f}%.
+
+    - **Features and Functionality:** ChatGPT
+      {chatgpt_data['Features and Functionality_Percent']:.2f}%,
+      compared with competitor average
+      {competitor_theme_avg['Features and Functionality']:.2f}%.
     """
 )
 
