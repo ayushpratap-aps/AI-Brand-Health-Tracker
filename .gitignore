@@ -221,5 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
-# Project datasets and validation files
-data/
+# Ignore project data by default
+data/*
+!data/processed/
+
+# Ignore processed files except dashboard requirements
+data/processed/*
+!data/processed/sentiment_results.csv
+!data/processed/theme_results.csv
+!data/processed/brand_comparison.csv
