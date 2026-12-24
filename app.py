@@ -105,6 +105,7 @@ else:
 # -----------------------------------
 
 total_reviews = len(filtered_sentiment)
+average_rating = filtered_sentiment["score"].mean()
 
 sentiment_counts = (
     filtered_sentiment["sentiment"]
@@ -118,7 +119,7 @@ neutral = sentiment_counts.get("Neutral", 0)
 
 st.subheader("Brand Health Overview")
 
-col1, col2, col3, col4 = st.columns(4)
+col1, col2, col3, col4, col5 = st.columns(5)
 
 col1.metric(
     "Total Reviews",
@@ -138,6 +139,10 @@ col3.metric(
 col4.metric(
     "Neutral Sentiment",
     f"{neutral:.2f}%"
+)
+col5.metric(
+    "Average Star Rating",
+    f"{average_rating:.2f}/5"
 )
 
 
