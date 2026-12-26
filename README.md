@@ -137,6 +137,7 @@ The dashboard will open in your web browser.
 - Keyword-based theme detection may produce false positives and may miss context, negation and expressions not covered by its keywords.
 - Manual validation uses a limited sample and should not be treated as a definitive measure of model performance.
 - Duplicate and generic reviews may influence the observed patterns.
+**Duplicate-review robustness:** We conducted a sensitivity analysis by removing exact repeated review texts within each brand. This reduced the dataset from 39,999 to 28,040 reviews and changed the overall sentiment distribution. We retained unique review IDs in the primary dataset because identical text may come from different users.
 
 ## 11. Project Status
 

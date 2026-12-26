@@ -187,3 +187,11 @@ Supporting project documents include:
 Within the selected 39,999-review dataset, ChatGPT has a favourable sentiment profile compared with the unweighted average of Claude, Gemini, and Copilot. Its positive sentiment is higher and its negative sentiment is lower than the competitor averages. The negative-review theme analysis highlights Response Quality and Features and Functionality as the leading areas to investigate for ChatGPT.
 
 The findings provide a structured view of public review feedback and a starting point for product-improvement discussions. They should be validated with larger, more representative samples and direct investigation before business or product decisions are made.
+
+### Duplicate-Review Robustness Check
+
+A sensitivity analysis was conducted by removing exact duplicate review texts within each brand. The original dataset contained 39,999 reviews, while the text-deduplicated dataset contained 28,040 reviews, a reduction of 11,959 reviews.
+
+After text deduplication, overall positive sentiment decreased from 74.81% to 67.56%, while negative sentiment increased from 7.94% to 11.01%. The largest change occurred for Google Gemini, whose positive sentiment decreased from 74.43% to 57.01%.
+
+The primary dataset retains reviews with unique review IDs rather than automatically removing all identical text. Identical wording may come from different users, so text deduplication is treated as a separate sensitivity analysis. These findings demonstrate that repeated review text can influence brand sentiment comparisons.
