@@ -467,6 +467,59 @@ st.dataframe(
     hide_index=True,
     width="stretch"
 )
+# -----------------------------------
+# CUSTOMER REVIEW EXPLORER
+# -----------------------------------
+
+st.divider()
+st.header("Customer Review Explorer")
+
+review_brand = st.selectbox(
+    "Select Brand for Reviews",
+    ["All Brands"] + brands
+)
+
+review_data = sentiment_df.copy()
+
+if review_brand != "All Brands":
+    review_data = review_data[
+        review_data["app_name"] == review_brand
+    ]
+
+rating_options = sorted(
+    review_data["score"].dropna().unique()
+)
+
+selected_ratings = st.multiselect(
+    "Filter by Star Rating",
+    rating_options,
+    default=rating_options
+)
+
+review_data = review_data[
+    review_data["score"].isin(selected_ratings)
+]
+sentiment_options = ["Positive", "Neutral", "Negative"]
+
+selected_sentiments = st.multiselect(
+    "Filter by Sentiment",
+    sentiment_options,
+    default=sentiment_options
+)
+
+review_data = review_data[
+    review_data["sentiment"].isin(selected_sentiments)
+]
+
+st.write(f"Reviews found: {len(review_data):,}")
+
+st.dataframe(
+    review_data[
+        ["app_name", "score", "sentiment", "content"]
+    ].head(100),
+    hide_index=True,
+    width="stretch"
+)
 st.caption("AI Brand Health Tracker | Research and analysis project")
 
 # METHODOLOGY AND DATA LIMITATIONS
