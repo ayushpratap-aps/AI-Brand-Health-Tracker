@@ -78,27 +78,62 @@ selected_brand = st.sidebar.selectbox(
     "Select AI Brand",
     ["All Brands"] + brands
 )
+# DATE RANGE FILTER
 
+sentiment_df["review_date"] = pd.to_datetime(
+    sentiment_df["at_utc"], utc=True, errors="coerce"
+)
 
-# -----------------------------------
+min_date = sentiment_df["review_date"].min().date()
+max_date = sentiment_df["review_date"].max().date()
+
+selected_dates = st.sidebar.date_input(
+    "Select Date Range",
+    value=(min_date, max_date),
+    min_value=min_date,
+    max_value=max_date
+)
+
 # FILTER DATA
-# -----------------------------------
+
+theme_df["review_date"] = pd.to_datetime(
+    theme_df["at_utc"], utc=True, errors="coerce"
+)
 
 if selected_brand == "All Brands":
-
     filtered_sentiment = sentiment_df.copy()
     filtered_themes = theme_df.copy()
-
 else:
-
     filtered_sentiment = sentiment_df[
         sentiment_df["app_name"] == selected_brand
-    ]
+    ].copy()
 
     filtered_themes = theme_df[
         theme_df["app_name"] == selected_brand
-    ]
+    ].copy()
 
+if isinstance(selected_dates, (tuple, list)):
+    if len(selected_dates) == 2:
+        start_date, end_date = selected_dates
+    elif len(selected_dates) == 1:
+        start_date = selected_dates[0]
+        end_date = selected_dates[0]
+    else:
+        start_date = min_date
+        end_date = max_date
+else:
+    start_date = selected_dates
+    end_date = selected_dates
+    
+filtered_sentiment = filtered_sentiment[
+    (filtered_sentiment["review_date"].dt.date >= start_date) &
+    (filtered_sentiment["review_date"].dt.date <= end_date)
+]
+
+filtered_themes = filtered_themes[
+    (filtered_themes["review_date"].dt.date >= start_date) &
+    (filtered_themes["review_date"].dt.date <= end_date)
+]
 
 # -----------------------------------
 # SENTIMENT METRICS
@@ -176,6 +211,15 @@ monthly_sentiment = monthly_sentiment.reindex(
     columns=["Positive", "Neutral", "Negative"],
     fill_value=0
 )
+monthly_review_counts = trend_data.groupby("month").size()
+
+st.caption(
+    "Monthly review counts: " +
+    " | ".join(
+        f"{month}: {count:,}"
+        for month, count in monthly_review_counts.items()
+    )
+)
 
 st.line_chart(monthly_sentiment)
 
@@ -185,7 +229,20 @@ st.caption(
 )
 
 # SENTIMENT DISTRIBUTION
+brand_names = {
+    "ChatGPT_OpenAI": "ChatGPT",
+    "Claude_AI": "Claude",
+    "Google_Gemini": "Gemini",
+    "Microsoft_Copilot": "Microsoft Copilot"
+}
 st.subheader("Sentiment Analysis")
+st.caption(
+    "Sample sizes: " +
+    " | ".join(
+        f"{brand_names.get(brand, brand)}: {count:,} reviews"
+        for brand, count in filtered_sentiment["app_name"].value_counts().items()
+    )
+)
 
 sentiment_chart = (
     filtered_sentiment.groupby(["app_name", "sentiment"])
@@ -197,13 +254,6 @@ sentiment_chart["Percentage"] = (
     sentiment_chart.groupby("app_name")["Reviews"]
     .transform(lambda x: x / x.sum() * 100)
 )
-
-brand_names = {
-    "ChatGPT_OpenAI": "ChatGPT",
-    "Claude_AI": "Claude",
-    "Google_Gemini": "Gemini",
-    "Microsoft_Copilot": "Microsoft Copilot"
-}
 
 sentiment_chart["Brand"] = sentiment_chart["app_name"].map(brand_names)
 
@@ -243,6 +293,15 @@ brand_names = {
 }
 
 theme_percentages = theme_percentages.rename(index=brand_names)
+theme_sample_sizes = filtered_themes.groupby("app_name").size()
+
+st.caption(
+    "Sample sizes: " +
+    " | ".join(
+        f"{brand_names.get(brand, brand)}: {count:,} reviews"
+        for brand, count in theme_sample_sizes.items()
+    )
+)
 
 st.bar_chart(
     theme_percentages,
