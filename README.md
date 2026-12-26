@@ -73,19 +73,21 @@ The project follows these major steps:
 
 - `app.py` – Main Streamlit dashboard application.
 - `data/`
-  - `processed/` – Three processed CSV files used by the dashboard:
-    - `sentiment_results.csv`
-    - `theme_results.csv`
-    - `brand_comparison.csv`
-  - `raw/` – Original dataset (excluded from GitHub).
-- `src/` – Supporting source code.
-- `notebooks/` – Python scripts for cleaning, sentiment analysis, theme analysis, validation and visualisation.
-- `dashboard/` – Dashboard-related resources.
+  - `processed/` – Processed datasets and analysis evidence:
+    - `cleaned_reviews.csv` – Cleaned review dataset.
+    - `sentiment_results.csv` – Review-level sentiment results.
+    - `theme_results.csv` – Review-level theme analysis results.
+    - `brand_comparison.csv` – Aggregated brand comparison.
+    - `tfidf_brand_terms.csv` – Important terms identified using TF-IDF.
+    - `vader_random_validation.csv` – VADER validation evidence.
+    - `roberta_random_validation.csv` – RoBERTa validation evidence.
+    - `representative_review_candidates.csv` – Candidate reviews for examples.
+  - `raw/` – Original dataset, excluded from GitHub.
+- `notebooks/` – Python scripts for data cleaning, analysis, validation and visualisation.
+- `docs/` – Data dictionary, model evaluation, representative reviews and brand health report.
 - `reports/figures/` – Generated charts and visualisations.
-- `docs/` – Data dictionary, model evaluation, representative reviews and final brand health report.
 - `requirements.txt` – Python dependencies.
 - `README.md` – Project documentation.
-
 
 ## 8. Dashboard Features
 
@@ -117,17 +119,19 @@ cd AI-Brand-Health-Tracker
 pip install -r requirements.txt
 ```
 
-### Step 3: Prepare the data
+### Step 3: Run the dashboard
 
-Obtain the original dataset from Mendeley Data and place the required raw and processed files in the appropriate local `data/` directories.
-
-### Step 4: Run the dashboard
+The processed datasets required by the dashboard are included in the repository.
 
 ```bash
 python -m streamlit run app.py
 ```
 
 The dashboard will open in your web browser.
+
+### Note on the original dataset
+
+The original raw dataset is not included in the repository. To reproduce the complete data-processing and analysis workflow, obtain it from the Mendeley Data source listed in Section 4 and follow its licensing and attribution conditions.
 
 ## 10. Limitations
 
