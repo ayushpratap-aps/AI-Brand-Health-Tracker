@@ -1,0 +1,101 @@
+app_name,content,human_sentiment,roberta_sentiment,roberta_confidence
+ChatGPT_OpenAI,💖❤️🫶,Positive,Positive,0.9197755455970764
+ChatGPT_OpenAI,good,Positive,Positive,0.651218056678772
+ChatGPT_OpenAI,Great app don't regret downloading it☺️,Positive,Positive,0.9882634878158569
+ChatGPT_OpenAI,nice,Positive,Positive,0.6833011507987976
+ChatGPT_OpenAI,good app,Positive,Positive,0.908637523651123
+ChatGPT_OpenAI,I love much this app thank you very much sir,Positive,Positive,0.9834825992584229
+ChatGPT_OpenAI,thank you very much gpt really that app is so good and easy to use and can you happy with gpt and tanks you,Positive,Positive,0.9792394638061523
+ChatGPT_OpenAI,super very good performance very nice good job I am impressed with ia,Positive,Positive,0.9877369403839111
+ChatGPT_OpenAI,Chatgpt is very useful,Positive,Positive,0.955051839351654
+ChatGPT_OpenAI,it's too good,Positive,Positive,0.9624180793762207
+ChatGPT_OpenAI,I like it 😊,Positive,Positive,0.9602093696594238
+ChatGPT_OpenAI,very good and useful app..... I m totally satisfied...,Positive,Positive,0.9887545108795166
+ChatGPT_OpenAI,khalega Free fire,Unclear,Neutral,0.7289525866508484
+ChatGPT_OpenAI,best,Positive,Positive,0.7506005167961121
+ChatGPT_OpenAI,perfect,Positive,Positive,0.7877167463302612
+ChatGPT_OpenAI,there's always room for improvement,Positive,Positive,0.7258960008621216
+ChatGPT_OpenAI,nice,Negative,Positive,0.6833011507987976
+ChatGPT_OpenAI,"Very good but they're limiting free access more frequently, recently.",Positive,Negative,0.47459688782691956
+ChatGPT_OpenAI,I am not satisfied,Mixed,Negative,0.7538625597953796
+ChatGPT_OpenAI,chat gpt is very good and useful app for students. It provides very useful information . As a student it help me to make difficult question in easy and readable language.,Negative,Positive,0.9665478467941284
+ChatGPT_OpenAI,this aap was very good,Positive,Positive,0.9782435894012451
+ChatGPT_OpenAI,good,Positive,Positive,0.651218056678772
+ChatGPT_OpenAI,joss ❤️‍🩹,Positive,Positive,0.6087528467178345
+ChatGPT_OpenAI,👍 best,Positive,Positive,0.9321649074554443
+ChatGPT_OpenAI,good,Positive,Positive,0.651218056678772
+Claude_AI,Great AI app for proofreading.,Positive,Positive,0.9651538729667664
+Claude_AI,"I absolutely love using Claude. I've used it for research, programming assistance and for prototyping. I prefer it to using ChatGPT and Gemini. Highly recommended for everyone.",Positive,Positive,0.9846982359886169
+Claude_AI,brain rot,Negative,Negative,0.7473630905151367
+Claude_AI,It sometimes takes a lot of time to give answers but overall it's good,Mixed,Positive,0.5265230536460876
+Claude_AI,This app really help and way better then other apps I used be before I'm loving it so far,Positive,Positive,0.985224723815918
+Claude_AI,Great,Positive,Positive,0.7565581798553467
+Claude_AI,great app,Positive,Positive,0.9483787417411804
+Claude_AI,this app lack observation & the creators limits the amount of messages you can send what's the point of paying for pro if you're going to be limited by how much messages you send. uninstall... Claude makes mistakes try not to over look that,Negative,Negative,0.871505856513977
+Claude_AI,good in web apps but limited free options,Mixed,Neutral,0.47982269525527954
+Claude_AI,great apps,Positive,Positive,0.9441399574279785
+Claude_AI,goat,Positive,Positive,0.5163335800170898
+Claude_AI,I love it,Positive,Positive,0.8879141211509705
+Claude_AI,good,Positive,Positive,0.651218056678772
+Claude_AI,first time with Claude vs Grok... I'm impressed. but I'm no ai expert.,Positive,Positive,0.8845207095146179
+Claude_AI,"Won't allow you to use without first verifying a non-voip number. There should be no reason, none, why anything (other than a bank & I'm on the fence for that one) requires it. Initially excited but after demanding my number & not an alternative (eMail?) I immediately became disillusioned. After investing a large portion of your work, it will probably ransom it back to you for the fee of a subscription. Shameful display & very non-progressive. Whether or not to use? NO, don't waste your time.",Negative,Negative,0.846410870552063
+Claude_AI,I like the balance between thoroughness and conversational flow!,Positive,Positive,0.8851407170295715
+Claude_AI,very good coding app,Positive,Positive,0.9601743221282959
+Claude_AI,The best consultant Artificial Intelligence.,Positive,Positive,0.9432237148284912
+Claude_AI,Claude is outstanding. I enjoy my conversation with him.,Positive,Positive,0.9845206141471863
+Claude_AI,need to catch up with the PC experience. but no complaints 😜,Positive,Positive,0.5561777949333191
+Claude_AI,"an issue i noticed in app not im website that is ""the prompt is to long"" .. please fixt it soon as possible.",Negative,Negative,0.8240060210227966
+Claude_AI,"Extraordinary large language model! It *feels* different than ChatGPT, Gemini and the major players. Elegantly organized and simple to use. my fave",Positive,Positive,0.9713213443756104
+Claude_AI,very very helpful,Positive,Positive,0.9426978230476379
+Claude_AI,only ai to disagree with me on several things. it's fun debating with it.,Positive,Neutral,0.45611682534217834
+Claude_AI,The app is just amazing. Really fast and uses less space. I love the responses as well. A few missing things compared with the web app. 1. It doesn't show prompt markdown like in the web app. 2. The free limits don't sync sometimes. 3. Some options in web app aren't available or limited to pro in mobile.,Mixed,Positive,0.8704408407211304
+Google_Gemini,this is the worst app I have seen,Negative,Negative,0.9508745670318604
+Google_Gemini,"What an intrusive app that I never wanted on my second mobile ?' And so that forces me to use it..,. So now - only question is how the hell do I disable the thing permanently from my Motorola 5G spare backup phone 🤳? I thank you if you reply to me? As because it simply just doesn't fit for what I need I would like it if it wasn't so intrusive on the rest of my devices. Danke",Negative,Negative,0.8656412363052368
+Google_Gemini,better experience,Positive,Positive,0.8337092399597168
+Google_Gemini,good but some prob i face,Mixed,Neutral,0.4913107454776764
+Google_Gemini,it really good,Positive,Positive,0.9346790313720703
+Google_Gemini,excellent,Positive,Positive,0.9377517700195312
+Google_Gemini,very nice,Positive,Positive,0.922142744064331
+Google_Gemini,good 👍,Positive,Positive,0.9395651817321777
+Google_Gemini,sometimes you didnt understand prompt properly sorry for my english I m hijru king,Negative,Negative,0.6731947660446167
+Google_Gemini,నైస్,Unclear,Neutral,0.6813288331031799
+Google_Gemini,good,Positive,Positive,0.651218056678772
+Google_Gemini,best,Positive,Positive,0.7506005167961121
+Google_Gemini,"If you accidentally click on the research tab on any chat, it will never return back to regular chat. Its been reported but google hasn't done anything to fix that problem many are experiencing.",Negative,Negative,0.8045311570167542
+Google_Gemini,ALLRIGHT,Positive,Neutral,0.6008270382881165
+Google_Gemini,the voice chat feature is amazing and the best out there but I'd like to see improvement in other areas too,Mixed,Positive,0.965708315372467
+Google_Gemini,𝒈𝒐𝒐𝒅,Positive,Neutral,0.842036783695221
+Google_Gemini,fantastic 😍,Positive,Positive,0.9811176657676697
+Google_Gemini,nice,Positive,Positive,0.6833006739616394
+Google_Gemini,good👍 working,Positive,Positive,0.9543138742446899
+Google_Gemini,good 👍,Positive,Positive,0.9395651817321777
+Google_Gemini,plz language is English,Unclear,Neutral,0.643714964389801
+Google_Gemini,good,Positive,Positive,0.6512179970741272
+Google_Gemini,good 👍🏻,Positive,Positive,0.961670458316803
+Google_Gemini,best,Positive,Positive,0.7506005167961121
+Google_Gemini,This technology is anazing.,Positive,Positive,0.863794207572937
+Microsoft_Copilot,Best AI companion #1,Positive,Positive,0.9715274572372437
+Microsoft_Copilot,I just wish the memory is kept so I dont have to keep reminding it the things I've written. and the amount of times I've got to make corrections of the same thing,Negative,Negative,0.6839533448219299
+Microsoft_Copilot,very useful very helpful it is a tool that with all the permissions and things you have to agree to can be used to spy so be aware of that but that's anything that you grant access to but good app,Mixed,Positive,0.7362689971923828
+Microsoft_Copilot,perfect 👌🏻,Positive,Positive,0.9621479511260986
+Microsoft_Copilot,It's not perfect and has flaws. It is awesome for digging up facts and history. I tried to get it to figure out shares but it was useless at it. 😂,Mixed,Positive,0.4485000669956207
+Microsoft_Copilot,The user experience ever; thank you Microsoft!,Positive,Positive,0.9864454865455627
+Microsoft_Copilot,"This app is good, but not better than other big company AI. in fact, I haven't found a way to pin/favorite my chat. So it's rather hard to find chat that is important. Hope the developer can add this feature.",Mixed,Negative,0.6567264795303345
+Microsoft_Copilot,thank you,Positive,Positive,0.8158766031265259
+Microsoft_Copilot,it can't extract the exact text from pictures,Negative,Negative,0.7227309942245483
+Microsoft_Copilot,very nice 👍,Positive,Positive,0.9635995030403137
+Microsoft_Copilot,ok,Neutral,Neutral,0.5057830214500427
+Microsoft_Copilot,mast chat gpt se achha h,Positive,Neutral,0.8108599185943604
+Microsoft_Copilot,Enjoying the experience,Positive,Positive,0.9621747732162476
+Microsoft_Copilot,Excelldnt Technical Tool really appreciable,Positive,Positive,0.8469290733337402
+Microsoft_Copilot,"This is the best personalised Ai human interaction and it really portrays my unique insights quite visually. I'll love if you can make it into a window software capable of voice conversations with a personalised Ai human companion either way, we both learn from each other and to make the material world and the universe a better place to grow and live in. Olaf.",Positive,Positive,0.9733921885490417
+Microsoft_Copilot,terbaik,Unclear,Neutral,0.7825110554695129
+Microsoft_Copilot,IT'S very good 💯,Positive,Positive,0.9862101674079895
+Microsoft_Copilot,collaborative,Neutral,Neutral,0.6729862689971924
+Microsoft_Copilot,not bad,Positive,Neutral,0.49931198358535767
+Microsoft_Copilot,copilot is the best Ai assistant it catches on to your style faster than chat gpt,Positive,Positive,0.92798912525177
+Microsoft_Copilot,this app is one of the best free ai's I love it and I think you guys will love it too try it now don't sign in cuz you don't know if it costs money or not so just do what I do enjoy the app,Positive,Positive,0.9586313366889954
+Microsoft_Copilot,so easy to use and he is always on point,Positive,Positive,0.9706786870956421
+Microsoft_Copilot,"having ADHD, it's difficult to follow my thoughts sometimes and all the ideas I come up with. Copilot lets me ramble off my ideas and get them discussed and fleshed out while I am thinking about them before the next thought pops in my head. Very useful tool.",Positive,Neutral,0.475566565990448
+Microsoft_Copilot,Thank you so much Microsoft Copilot I love this apps so much ❤️❤️❤️❤️❤️,Positive,Positive,0.9883385896682739
+Microsoft_Copilot,"The only thing I dislike is it doesn't give you time to complete verbal interactions if you take the slightest pause while speaking, or if you have an accent, it hears what it wants to hear 😂. I'll say context it'll hear contacts, etc.",Negative,Negative,0.7393299341201782

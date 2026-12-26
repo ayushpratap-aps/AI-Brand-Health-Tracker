@@ -223,10 +223,21 @@ __marimo__/
 .streamlit/secrets.toml
 # Ignore project data by default
 data/*
+
+# Allow required data folders
+!data/raw/
 !data/processed/
 
-# Ignore processed files except dashboard requirements
+# Keep original dataset excluded until redistribution permission is verified
+data/raw/*
+
+# Required processed datasets and analysis outputs
 data/processed/*
+!data/processed/cleaned_reviews.csv
 !data/processed/sentiment_results.csv
 !data/processed/theme_results.csv
 !data/processed/brand_comparison.csv
+!data/processed/tfidf_brand_terms.csv
+!data/processed/vader_random_validation.csv
+!data/processed/roberta_random_validation.csv
+!data/processed/representative_review_candidates.csv
