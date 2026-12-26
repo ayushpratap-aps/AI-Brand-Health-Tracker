@@ -26,7 +26,8 @@
 
 - Selected four AI applications for competitive analysis.
 - Removed empty reviews.
-- Removed duplicate review records.
+- Checked and removed duplicate review IDs; identical review text may still appear because different reviews can contain the same text.
+- Retained English-language reviews from the United States for the four selected brands.
 - Cleaned review text while retaining the original text in `raw_text`.
 - Prepared the dataset for sentiment analysis, theme extraction and competitor benchmarking.
 

@@ -1,85 +1,89 @@
 # Representative Customer Reviews
 
-This document presents selected positive and negative customer reviews for the six themes identified in the AI Brand Health Tracker.
+This document presents selected positive- and negative-rated customer reviews for the six themes identified in the AI Brand Health Tracker.
 
-The examples are taken from the cleaned Google Play Store review dataset. They illustrate customer opinions across ChatGPT, Claude, Gemini, and Microsoft Copilot.
+The examples are taken from the cleaned Google Play Store review dataset and the representative review candidate file. They illustrate individual customer experiences; they are not statistically representative of all customers.
 
 ## 1. Response Quality
 
 **Positive**
 - Brand: Microsoft Copilot
 - Rating: 5 stars
-- Review: "it has really been helpful. l like this app"
+- Verbatim excerpt: "it has really been helpful. l like this app"
 
 **Negative**
 - Brand: Microsoft Copilot
 - Rating: 2 stars
-- Review: "slowest, least accurate, most restrictive image generation I've used, and it gets it completely wrong..."
+- Verbatim excerpt: "slowest,least accurate,most restrictive image generation I've used"
 
 ## 2. Pricing and Free Limits
 
 **Positive**
 - Brand: Claude
 - Rating: 5 stars
-- Review: The reviewer appreciates the free version and says it is great for their studies.
+- Summary: The reviewer from India appreciates Claude's free version and says it has helped with their studies.
 
 **Negative**
 - Brand: Claude
 - Rating: 1 star
-- Review: "not worth the $$$. even with the premium subscription you are limited..."
+- Verbatim excerpt: "not worth the $$$. even with the premium subscription you are limited."
 
 ## 3. Speed and Performance
 
 **Positive**
 - Brand: Claude
-- Rating: 5 stars
-- Review: "This is the best Ai Chatbot Assistant Ever... it is also very kind, very fast..."
+- Rating: 4 stars
+- Verbatim excerpt: "Fast and plausibly accurate. I love Claude more than most AI."
 
 **Negative**
 - Brand: Microsoft Copilot
 - Rating: 1 star
-- Review: The reviewer reports that the app's performance is below expectations.
+- Summary: The reviewer describes unsatisfactory performance despite paying for a subscription, alongside complaints about app settings and design.
 
 ## 4. Reliability and Bugs
 
-**Positive**
+**Positive-rated example**
 - Brand: Claude
 - Rating: 5 stars
-- Review: "The app runs smoothly without any crashes or bugs."
+- Verbatim excerpt: "Best app good more features coming days bug fix"
+- Note: This is a positive-rated review, but it also mentions bug fixes; it should not be interpreted as proof that the app is bug-free.
 
 **Negative**
 - Brand: Google Gemini
 - Rating: 1 star
-- Review: The reviewer complains about frequent bugs and responses containing "tool code".
+- Verbatim excerpt: 'too much bug, oftenly responses with "tool code".'
 
 ## 5. User Experience
 
 **Positive**
 - Brand: Google Gemini
 - Rating: 5 stars
-- Review: "very good and so nice and very beautiful and very easy to use Gemini"
+- Verbatim excerpt: "very good and so nice and very beautiful and very easy to use Gemini"
 
 **Negative**
 - Brand: ChatGPT
 - Rating: 2 stars
-- Review: The reviewer reports interface issues, missing features, notification problems, and disappearing chats.
+- Summary: The reviewer likes the GPT model but criticizes the app interface, missing features, notification problems and disappearing chats.
 
 ## 6. Features and Functionality
 
 **Positive**
 - Brand: Microsoft Copilot
 - Rating: 5 stars
-- Review: The reviewer appreciates the free version, memory feature, and lack of usage limits.
+- Summary: The reviewer appreciates the free version, long-term memory and the absence of usage caps in their experience.
 
 **Negative**
 - Brand: Claude
 - Rating: 2 stars
-- Review: The reviewer complains about missing internet access, URL reading, memory, and voice mode.
+- Summary: The reviewer complains about missing internet access, URL reading, memory and voice mode.
 
 ## Methodology and Limitations
 
 - Reviews were selected from the cleaned dataset using theme matches and star ratings.
 - Positive examples were selected from 4–5 star reviews, while negative examples were selected from 1–2 star reviews.
+- Verbatim excerpts preserve the wording of the source review; omitted text is not implied to be part of the excerpt.
+- Summaries describe the review in our own words and are not direct quotations.
 - Themes are keyword-based and can overlap.
-- Star ratings are used as a selection aid; they do not independently prove that a review is positive or negative.
-- The selected reviews are illustrative examples, not a statistically representative sample of all customers.
+- Star ratings are a selection aid; they do not independently prove that a review is positive or negative.
+- Some reviews express mixed opinions even when their star rating is high or low.
+- These examples are illustrative, not a statistically representative sample of all customers.
