@@ -120,37 +120,31 @@ Claude has a notably higher number of negative review matches for Pricing and Fr
 
 ## 7. Prioritised Recommendations for ChatGPT
 
-### Priority 1: Investigate response quality
-
-ChatGPT has **63 negative reviews matching Response Quality**. Review these comments to identify recurring reports of inaccurate, incomplete, or irrelevant answers. Manually verify examples before treating them as confirmed issues.
-
-**Suggested measure:** Track the number and share of manually confirmed response-quality complaints in new review samples.
-
-### Priority 2: Review features and functionality
-
-There are **59 negative review matches** for Features and Functionality. Examine requests for missing capabilities, feature limitations, and difficulties using existing features. Separate feature requests from reports of faults.
-
-**Suggested measure:** Track recurring feature requests and the share of negative reviews mentioning each validated issue.
-
-### Priority 3: Examine pricing and free-plan concerns
-
-There are **22 negative review matches** for Pricing and Free Limits. Review comments about subscription costs, usage restrictions, and free-plan limits. Assess whether plan details and limits are communicated clearly.
-
-**Suggested measure:** Monitor negative-review mentions of price, subscription, and usage limits over time.
-
-### Priority 4: Investigate reliability reports
-
-There are **22 negative review matches** for Reliability and Bugs. Examine reports of crashes, bugs, and technical interruptions, then prioritise issues that affect core app use.
-
-**Suggested measure:** Track recurring, manually verified reliability complaints in monthly review samples.
-
-### Priority 5: Monitor speed and performance
-
-There are **16 negative review matches** for Speed and Performance. Review comments about slow responses or performance problems and check whether these mentions change over time.
-
-**Suggested measure:** Monitor the monthly share of negative reviews mentioning speed or performance.
-
-These priorities are based on the observed theme-match counts, not on a technical audit of the applications. They are proposed investigation areas, not claims that the issues have been independently confirmed.
+Priority 1: Investigate response quality
+ChatGPT has 63 negative reviews matching Response Quality. Review these comments to identify recurring reports of inaccurate, incomplete, or irrelevant answers. Manually verify examples before treating them as confirmed issues.
+- Proposed owner: AI Product/Model team.
+- Customer touchpoint: ChatGPT responses and answer quality.
+- Suggested measure: Track the number and share of manually confirmed response-quality complaints in new review samples.
+Priority 2: Review features and functionality
+There are 59 negative review matches for Features and Functionality. Examine requests for missing capabilities, feature limitations, and difficulties using existing features. Separate feature requests from reports of faults.
+- Proposed owner: Product team.
+- Customer touchpoint: App features and feature-discovery experience.
+- Suggested measure: Track recurring feature requests and the share of negative reviews mentioning each validated issue.
+Priority 3: Examine pricing and free-plan concerns
+There are 22 negative review matches for Pricing and Free Limits. Review comments about subscription costs, usage restrictions, and free-plan limits. Assess whether plan details and limits are communicated clearly.
+- Proposed owner: Product/Monetisation team.
+- Customer touchpoint: Subscription, upgrade and pricing screens.
+- Suggested measure: Monitor negative-review mentions of price, subscription, and usage limits over time.
+Priority 4: Investigate reliability reports
+There are 22 negative review matches for Reliability and Bugs. Examine reports of crashes, bugs, and technical interruptions, then prioritise issues that affect core app use.
+- Proposed owner: Engineering team.
+- Customer touchpoint: App stability and everyday usage.
+- Suggested measure: Track recurring, manually verified reliability complaints in monthly review samples.
+Priority 5: Monitor speed and performance
+There are 16 negative review matches for Speed and Performance. Review comments about slow responses or performance problems and check whether these mentions change over time.
+- Proposed owner: Infrastructure/Engineering team.
+- Customer touchpoint: Response generation and app performance.
+- Suggested measure: Monitor the monthly share of negative reviews mentioning speed or performance.
 
 ## 8. Dashboard and Project Outputs
 
