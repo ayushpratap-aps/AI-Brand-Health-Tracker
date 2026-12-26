@@ -147,6 +147,42 @@ col5.metric(
 
 
 st.divider()
+# -----------------------------------
+# SENTIMENT TRENDS OVER TIME
+# -----------------------------------
+
+st.divider()
+st.header("Sentiment Trends Over Time")
+
+trend_data = filtered_sentiment.copy()
+
+trend_data["review_date"] = pd.to_datetime(
+    trend_data["at_utc"],
+    utc=True,
+    errors="coerce"
+)
+
+trend_data = trend_data.dropna(subset=["review_date"])
+
+trend_data["month"] = trend_data["review_date"].dt.strftime("%Y-%m")
+
+monthly_sentiment = pd.crosstab(
+    trend_data["month"],
+    trend_data["sentiment"],
+    normalize="index"
+) * 100
+
+monthly_sentiment = monthly_sentiment.reindex(
+    columns=["Positive", "Neutral", "Negative"],
+    fill_value=0
+)
+
+st.line_chart(monthly_sentiment)
+
+st.caption(
+    "Monthly percentage distribution of positive, neutral, "
+    "and negative customer reviews."
+)
 
 
 
