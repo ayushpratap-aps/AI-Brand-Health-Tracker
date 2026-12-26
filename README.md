@@ -32,9 +32,9 @@ The project uses the following publicly available dataset:
 
 **Dataset Title:** User Perception of Generative AI in Mobile Applications: Google Play Store Reviews Dataset
 
-**Authors:** Üstün Özen and Fatih Demir
-
 **Source:** Mendeley Data
+
+**Authors:** Üstün Özen and Fatih Demir
 
 **DOI:** https://doi.org/10.17632/dnkdxxdpzk.1
 
@@ -68,14 +68,24 @@ The project follows these major steps:
 8. **Dashboard Development:** Presenting findings through an interactive Streamlit dashboard.
 9. **Business Recommendations:** Developing recommendations based on observed customer feedback patterns.
 
+
 ## 7. Project Structure
 
 - `app.py` – Main Streamlit dashboard application.
-- `data/` – Local dataset and processed analysis files (not included in this repository).
-- `notebooks/` – Python scripts for data cleaning, sentiment analysis, theme analysis, validation and visualisation.
+- `data/`
+  - `processed/` – Three processed CSV files used by the dashboard:
+    - `sentiment_results.csv`
+    - `theme_results.csv`
+    - `brand_comparison.csv`
+  - `raw/` – Original dataset (excluded from GitHub).
+- `src/` – Supporting source code.
+- `notebooks/` – Python scripts for cleaning, sentiment analysis, theme analysis, validation and visualisation.
+- `dashboard/` – Dashboard-related resources.
 - `reports/figures/` – Generated charts and visualisations.
-- `README.md` – Project documentation.
+- `docs/` – Data dictionary, model evaluation, representative reviews and final brand health report.
 - `requirements.txt` – Python dependencies.
+- `README.md` – Project documentation.
+
 
 ## 8. Dashboard Features
 
@@ -88,6 +98,9 @@ The interactive dashboard includes:
 - Key insights and business recommendations.
 - Dedicated focal-brand analysis for ChatGPT.
 - Methodology and limitations information.
+- Average star rating KPI.
+- Customer Review Explorer with brand, rating and sentiment filters.
+- Monthly sentiment trends.
 
 ## 9. Installation and Execution
 
@@ -140,10 +153,9 @@ The dashboard will open in your web browser.
 - Key insights and business recommendations.
 - Dashboard filtering and functionality testing.
 
-**Remaining project work:**
-- Final project report.
-- Presentation preparation.
-- Final documentation and reproducibility checks.
+**Remaining work:**
+- Final presentation preparation.
+- Final submission checks.
 
 ## 12. Programme Information
 
