@@ -184,8 +184,6 @@ st.caption(
     "and negative customer reviews."
 )
 
-
-
 # SENTIMENT DISTRIBUTION
 st.subheader("Sentiment Analysis")
 
@@ -296,8 +294,73 @@ for theme in theme_columns:
     column = f"{theme}_Percent"
     competitor_theme_avg[theme] = competitor_data[column].mean()
 
+# Calculate negative review counts for each theme
+
+chatgpt_negative_counts = {}
+competitor_negative_counts = {}
+
+for theme in theme_columns:
+
+    chatgpt_negative_counts[theme] = len(
+        theme_df[
+            (theme_df["app_name"] == "ChatGPT_OpenAI") &
+            (theme_df["sentiment"] == "Negative") &
+            (theme_df[theme] == True)
+        ]
+    )
+
+    competitor_negative_counts[theme] = (
+        theme_df[
+            (theme_df["app_name"] != "ChatGPT_OpenAI") &
+            (theme_df["sentiment"] == "Negative") &
+            (theme_df[theme] == True)
+        ]
+        .groupby("app_name")
+        .size()
+        .mean()
+    )
+# Display negative feedback by theme
+
+negative_theme_summary = pd.DataFrame({
+    "Theme": theme_columns,
+    "ChatGPT Negative Matches": [
+        chatgpt_negative_counts[theme]
+        for theme in theme_columns
+    ]
+})
+
+negative_theme_summary = negative_theme_summary.sort_values(
+    by="ChatGPT Negative Matches",
+    ascending=False
+)
+
+st.subheader("ChatGPT Negative Feedback by Theme")
+st.dataframe(negative_theme_summary, hide_index=True)    
+
 st.subheader("ChatGPT: Evidence-Based Insights")
 
+# Calculate negative review counts for each theme
+
+chatgpt_negative_counts = {}
+competitor_negative_counts = {}
+
+for theme in theme_columns:
+
+    chatgpt_negative_counts[theme] = len(
+        theme_df[
+            (theme_df["app_name"] == "ChatGPT_OpenAI") &
+            (theme_df["sentiment"] == "Negative") &
+            (theme_df[theme] == True)
+        ]
+    )
+
+    competitor_negative_counts[theme] = len(
+        theme_df[
+            (theme_df["app_name"] != "ChatGPT_OpenAI") &
+            (theme_df["sentiment"] == "Negative") &
+            (theme_df[theme] == True)
+        ]
+    )
 
 st.markdown(
     f"""
@@ -345,41 +408,46 @@ st.markdown(
 
 st.subheader("Recommended Business Actions")
 
+
 st.markdown(
     f"""
-    **1. Investigate response quality**
+    **1. Investigate response quality — 63 negative review matches**
 
-    Examine reviews matching the Response Quality theme to identify
-    recurring mentions of inaccurate, incomplete or irrelevant answers.
-    Prioritise issues confirmed through manual review.
+    ChatGPT has 63 negative reviews matching this theme.
+    Examine complaints about inaccurate, incomplete or irrelevant
+    answers and prioritise issues confirmed through manual review.
 
-    **2. Maintain customer satisfaction**
+    **2. Improve features and functionality — 59 negative review matches**
 
-    ChatGPT has {chatgpt_data['Positive_Sentiment_Percent']:.2f}%
-    positive sentiment. Continue monitoring customer feedback to
-    understand and maintain the positive experiences.
+    Investigate missing features, feature limitations and user requests.
+    Identify which improvements would provide the greatest customer value.
 
-    **3. Monitor negative feedback**
+    **3. Review pricing and free limits — 22 negative review matches**
 
-    Compare negative reviews over time and investigate recurring
-    complaints rather than relying only on the overall sentiment percentage.
+    Examine complaints about subscription costs, usage restrictions
+    and free-plan limitations. Evaluate whether pricing communication
+    and plan flexibility can be improved.
 
-    **4. Improve feature experience**
+    **4. Strengthen reliability — 22 negative review matches**
 
-    Review feedback matching Features and Functionality to identify
-    requests, usability concerns and opportunities for product improvement.
+    Investigate recurring reports of crashes, bugs and technical issues.
+    Prioritise problems that affect core app functionality.
 
-    **5. Strengthen competitive positioning**
+    **5. Monitor speed and performance — 16 negative review matches**
 
-    Compare ChatGPT's customer feedback patterns with Claude, Gemini
-    and Microsoft Copilot to identify areas where improvements may
-    provide a competitive advantage.
+    Examine reports of slow responses and performance problems.
+    Track whether these complaints increase over time.
+
+    **Overall sentiment:** ChatGPT has
+    {chatgpt_data['Positive_Sentiment_Percent']:.2f}% positive sentiment.
+    Continue monitoring customer feedback to maintain positive experiences.
     """
 )
 
 st.caption(
-    "Research interpretation: Theme percentages represent keyword-based "
-    "review matches, not confirmed product defects or necessarily negative opinions."
+    "Evidence note: Counts represent negative reviews matching each "
+    "keyword-based theme. Themes may overlap, and matches do not "
+    "automatically confirm actual product defects."
 )
 
 # FOCAL BRAND ANALYSIS
