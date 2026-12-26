@@ -42,7 +42,11 @@ The original dataset contains 70,000 English-language Google Play Store reviews 
 
 For this project, reviews corresponding to the four selected brands were used. After removing one review with missing text, the final dataset contains **39,999 reviews**.
 
-The dataset is not included in this public repository. Please obtain it from the original source and follow its licensing and attribution conditions.
+**License:** Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+**Attribution:** Üstün Özen and Fatih Demir, *User Perception of Generative AI in Mobile Applications: Google Play Store Reviews Dataset*, Mendeley Data. https://doi.org/10.17632/dnkdxxdpzk.1
+
+The dataset is not included in this repository. Please obtain it from the original source and comply with the licence terms when using or redistributing the data.
 
 ## 5. Technology Stack
 
